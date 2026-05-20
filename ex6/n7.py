@@ -1,0 +1,21 @@
+#47392
+from turtle import *
+k = 30
+res = 0
+left(90)
+
+begin_fill()
+pendown()
+for i in range(6):
+    forward(10*k)
+    right(60)
+penup()
+end_fill()
+
+canvas = getcanvas()
+for x in range(-100, 100):
+    for y in range(-100, 100):
+        if canvas.find_overlapping(x*k, y*k, x*k, y*k) != ():
+            res += 1
+
+print(res)
